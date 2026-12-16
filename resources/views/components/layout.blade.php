@@ -6,14 +6,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> --}}
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+
+    {{-- <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet"> --}}
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
-    {{-- <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script> --}}
-    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/42.0.1/ckeditor5.css">
-    <script src="https://cdn.ckeditor.com/4.24.0-lts/standard/ckeditor.js"></script>
+
+    {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> --}}
+    <script src=" {{ asset('js/bootstrap.bundle.min.js') }}"></script>
+
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> --}}
+    <script src="{{ asset('js/jquery.min.js') }}"></script>
+
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script> --}}
+    <script src="{{ asset('js/jquery.validate.min.js') }}"></script>
+
+    {{-- <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/42.0.1/ckeditor5.css"> --}}
+    <link rel="stylesheet" href="{{ asset('css/ckeditor5.css') }}">
+
+    {{-- <script src="https://cdn.ckeditor.com/4.24.0-lts/standard/ckeditor.js"></script> --}}
+    <script src="{{ asset('js/ckeditor.js') }}"></script>
 
 </head>
 
@@ -76,44 +88,46 @@
                     @endcan
                     --}}
 
-                    @if(auth()->user())
+                    @if (auth()->user())
 
-                            @if(auth()->user()->isWarden() || auth()->user()->isDsw())
+                        @if (auth()->user()->isWarden() || auth()->user()->isDsw())
+                            <li class="nav-item">
+                                <a class="nav-link" href="/semfee">Semester Fees</a>
+                            </li>
+                            @if (App\Models\Manage::where('name', 'allotment')->first()->status == 'open')
                                 <li class="nav-item">
-                                    <a class="nav-link" href="/semfee">Semester Fees</a>
+                                    <a class="nav-link" href="/appl">Allotment</a>
                                 </li>
-                                @if(App\Models\Manage::where('name','allotment')->first()->status == 'open')
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/appl">Allotment</a>
-                                    </li>
-                                @endif
-                                @if(auth()->user()->isDsw())
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/req">Room change requests</a>
-                                    </li>
-                                @endif
-                            @elseif(auth()->user()->allotment())
-                                @if(auth()->user()->allotment()->valid_allot_hostel())
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/allot_hostel/{{ auth()->user()->allotment()->valid_allot_hostel()->id }}/semfee">
-                                            My semester demand
-                                        </a>
-                                    </li>
-
-                                @endif
+                            @endif
+                            @if (auth()->user()->isDsw())
                                 <li class="nav-item">
-                                    <a class="nav-link" href="/allotment/{{ auth()->user()->allotment()->id }}/admission">
-                                        My admissions
+                                    <a class="nav-link" href="/req">Room change requests</a>
+                                </li>
+                            @endif
+                        @elseif(auth()->user()->allotment())
+                            @if (auth()->user()->allotment()->valid_allot_hostel())
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                        href="/allot_hostel/{{ auth()->user()->allotment()->valid_allot_hostel()->id }}/semfee">
+                                        My semester demand
                                     </a>
                                 </li>
-                                @if(auth()->user()->allotment()->valid_allot_hostel())
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="/allot_hostel/{{ auth()->user()->allotment()->valid_allot_hostel()->id }}/req">
-                                            Hostel change request
-                                        </a>
-                                    </li>
-                                @endif
+
                             @endif
+                            <li class="nav-item">
+                                <a class="nav-link" href="/allotment/{{ auth()->user()->allotment()->id }}/admission">
+                                    My admissions
+                                </a>
+                            </li>
+                            @if (auth()->user()->allotment()->valid_allot_hostel())
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                        href="/allot_hostel/{{ auth()->user()->allotment()->valid_allot_hostel()->id }}/req">
+                                        Hostel change request
+                                    </a>
+                                </li>
+                            @endif
+                        @endif
 
                     @endif
 
@@ -126,7 +140,7 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/warden">Wardens</a>
                     </li>
-                    @if(\App\Models\Application::status() == 'open')
+                    @if (\App\Models\Application::status() == 'open')
                         <li class="nav-item">
                             <a class="nav-link" href="/application">Hostel admission</a>
                         </li>
@@ -198,7 +212,8 @@
                 <!--      <ul class="navbar-nav me-auto"> -->
                 @auth
                     <div class="dropdown">
-                        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                        <button type="button" class="btn btn-outline-secondary dropdown-toggle"
+                            data-bs-toggle="dropdown">
                             {{ auth()->user()->username }}
                         </button>
                         <ul class="dropdown-menu">
